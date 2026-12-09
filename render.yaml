@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: kantaap-backend
+    runtime: go
+    plan: free
+    buildCommand: go build -ldflags="-s -w" -o server .
+    startCommand: ./server
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: GO_VERSION
+        value: 1.22.5
+      - key: ADMIN_HOST
+        value: admin.domain.com
+      - key: API_HOST
+        value: api.domain.com
+      - key: DB_MODE
+        value: firebase
+      - key: CACHE_MAX_MB
+        value: "48"
+      - key: SESSION_SECRET
+        sync: false
+      - key: OWNER_USERNAME
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: FIREBASE_DB_URL
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_FILE
+        value: /etc/secrets/firebase.json
+      - key: ORIGIN_SECRET
+        sync: false

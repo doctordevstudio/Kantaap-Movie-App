@@ -1,0 +1,7 @@
+data/
+*.json.bak
+.env
+server
+*.exe
+firebase*.json
+!firebase-rules.json
